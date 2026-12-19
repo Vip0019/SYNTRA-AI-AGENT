@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>SYNTRA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080D1A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=JSON.parse(localStorage.getItem("sy_theme"));document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
+<style>
+:root{--bg:#080D1A;--bg2:#0D1630;--card:rgba(17,28,56,.72);--line:rgba(229,194,101,.25);--line2:rgba(148,163,184,.18);--text:#F8FAFC;--mut:#A3B0C7;--gold:#E5C265;--blue:#2563EB;--cyan:#06B6D4;--user:#14275a;--btn:linear-gradient(135deg,#1D4ED8,#0E7490);--gt:linear-gradient(135deg,#93C5FD,#22D3EE);--bgi:radial-gradient(70% 45% at 80% -10%,rgba(37,99,235,.32),transparent),radial-gradient(50% 40% at 0% 105%,rgba(6,182,212,.16),transparent);--code:#050914;--sh:0 14px 44px rgba(0,0,0,.5);color-scheme:dark}
+[data-theme=light]{--bg:#F8FAFC;--bg2:#EAF0FB;--card:rgba(255,255,255,.9);--line:rgba(138,106,18,.38);--line2:#d6dfef;--text:#080D1A;--mut:#4F5B72;--gold:#8A6A12;--user:#E3ECFF;--gt:linear-gradient(135deg,#1D4ED8,#0E7490);--bgi:radial-gradient(70% 45% at 80% -10%,rgba(37,99,235,.15),transparent),radial-gradient(50% 40% at 0% 105%,rgba(6,182,212,.13),transparent);--code:#0F172A;--sh:0 12px 36px rgba(8,13,26,.12);color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg) var(--bgi) fixed;color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.app{display:flex;height:100%;height:100dvh}
+/* sidebar */
+#side{width:268px;flex-shrink:0;display:flex;flex-direction:column;gap:10px;padding:16px 14px;background:var(--card);border-right:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 10px;border-bottom:1px solid var(--line)}
+.wm{font-weight:700;letter-spacing:.3em;font-size:15px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button,.ghost{background:none;border:0;text-align:left;padding:10px 12px;border-radius:12px;color:var(--mut);font-weight:500}
+.nav button:hover,.ghost:hover{background:var(--line2)}.nav button.on{background:var(--user);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+#new{background:var(--btn);color:#fff;border:0;border-radius:12px;padding:11px;font-weight:600;box-shadow:0 6px 20px rgba(37,99,235,.35)}
+#hist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.hrow{display:flex;align-items:center;border-radius:10px}.hrow:hover,.hrow.on{background:var(--line2)}
+.hrow .h{flex:1;min-width:0;background:none;border:0;text-align:left;padding:8px 10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow.on .h{color:var(--text)}.hrow .x{background:none;border:0;color:var(--mut);padding:6px 10px}
+.tgl{border:1px solid var(--line)!important;text-align:center!important;border-radius:12px}
+#scrim{display:none}
+/* views */
+.view{flex:1;min-width:0;height:100%;overflow-y:auto}
+#chat{display:flex;flex-direction:column;overflow:hidden}
+.vw{max-width:1000px;margin:0 auto;padding:10px 20px 56px}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:52px;border-bottom:1px solid var(--line2)}
+.bar h2,.bar .t{margin:0;font-size:18px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb{display:none;background:none;border:0;font-size:22px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:500}
+.pill[aria-pressed=true]{background:var(--btn);color:#fff;border-color:transparent}
+/* orb */
+.orb{overflow:visible;filter:drop-shadow(0 0 10px rgba(37,99,235,.6))}
+.ring{transform-box:view-box;transform-origin:50% 50%;animation:spin 16s linear infinite}.ring.r2{animation-duration:24s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+/* royal bits */
+.orn{display:flex;align-items:center;gap:12px;color:var(--gold);margin:18px auto;max-width:320px}.orn:before,.orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.orn:after{transform:scaleX(-1)}.orn i{width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}
+.word,.hero h1{background:var(--gt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card h3{margin:0 0 8px;font-size:15px}.card p{margin:0;color:var(--mut);font-size:14px}.muted{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.grid.w{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:14px}
+.btn{font-weight:600;border-radius:14px;padding:12px 22px;border:1px solid var(--line);background:var(--card)}.btn.pri{background:var(--btn);color:#fff;border:0;box-shadow:0 8px 24px rgba(37,99,235,.35)}
+.chip{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:9px 15px;font-size:14px;transition:transform .15s,border-color .15s}.chip:hover{transform:translateY(-2px);border-color:var(--gold)}
+/* landing */
+.landing{text-align:center;padding:3vh 0 4vh}.orbw{display:inline-block;animation:float 6s ease-in-out infinite}
+.word{font-size:clamp(40px,10vw,78px);letter-spacing:.28em;padding-left:.28em;margin:8px 0 0;font-weight:700;line-height:1.1}
+.tag{color:var(--mut);letter-spacing:.16em;font-size:clamp(14px,3vw,19px);margin:0 0 24px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.gmsg{color:var(--mut);font-size:13px;max-width:460px;margin:12px auto 0;min-height:1em}
+/* chat */
+#msgs{flex:1;overflow-y:auto;padding:18px 14px}.wrap{max-width:780px;margin:0 auto}
+.hero{text-align:center;margin-top:8vh}.hero h1{font-size:clamp(28px,6vw,38px);margin:10px 0 4px;letter-spacing:-.01em}.hero p{color:var(--mut);margin:0 0 6px}.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.m{display:flex;gap:10px;margin:14px 0;animation:rise .25s ease}.m.u{justify-content:flex-end}
+.b{max-width:90%;overflow-wrap:anywhere;min-width:0}.m.u .b{background:var(--btn);color:#fff;padding:10px 15px;border-radius:20px 20px 6px 20px;white-space:pre-wrap;box-shadow:0 6px 18px rgba(37,99,235,.3)}
+.av{flex-shrink:0;margin-top:2px}.b p{margin:0 0 .7em}.b p:last-child{margin:0}.b ul,.b ol{margin:.3em 0 .8em;padding-left:1.4em}.b h4{margin:.9em 0 .3em;font-size:1.05em;color:var(--gold)}
+.b blockquote{margin:.5em 0;padding:.1em 1em;border-left:3px solid var(--gold);color:var(--mut)}.b hr{border:0;border-top:1px solid var(--line);margin:1em 0}.b a{color:var(--cyan)}[data-theme=light] .b a{color:#0E7490}
+.b code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}.b :not(pre)>code{background:var(--line2);padding:1px 6px;border-radius:6px}.m.u .b code{background:rgba(255,255,255,.2)}
+.cb{margin:.6em 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.lang{display:flex;justify-content:space-between;align-items:center;background:var(--code);color:var(--mut);font-size:12px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--line)}
+.lang button{background:none;border:0;color:#E2E8F0;font-size:12px;padding:4px 8px}.cb pre{margin:0;background:var(--code);color:#E2E8F0;padding:12px;overflow-x:auto;font-size:13px;line-height:1.55}
+.step{display:inline-block;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:2px 12px;margin:2px 6px 4px 0;font-size:13px;color:var(--mut)}.src{font-size:13px;margin-top:6px;color:var(--mut)}.src a{margin-right:10px}
+.dots{color:var(--mut);animation:pl 1.2s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}
+iframe.pv{width:100%;height:360px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px}
+#bar{padding:8px 14px 12px}#box{max-width:780px;margin:0 auto;display:flex;align-items:flex-end;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:7px 7px 7px 10px;box-shadow:var(--sh);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(229,194,101,.18),var(--sh)}
+#in{flex:1;background:none;border:0;outline:0;resize:none;max-height:160px;padding:8px 4px;min-width:0}
+#att{background:none;border:0;font-size:19px;padding:6px 8px;border-radius:10px}#att.on{background:var(--user)}
+#send{width:40px;height:40px;border-radius:50%;border:0;background:var(--btn);color:#fff;font-size:18px;flex-shrink:0}
+.note{text-align:center;color:var(--mut);font-size:12px;margin-top:6px}
+/* dashboard / profile */
+.stat{font-size:34px;font-weight:700;line-height:1.1;margin-top:4px}.bars{display:flex;align-items:flex-end;gap:8px;height:110px}.bars i{flex:1;background:var(--btn);border-radius:6px 6px 2px 2px}
+.li{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 6px;border-radius:8px}.li:hover{background:var(--line2)}
+.pc{display:flex;gap:16px;align-items:center;margin:14px 0}.avatar{width:64px;height:64px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700;flex-shrink:0;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+#pname,#gcode{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2)}
+.vw>.card{margin-bottom:14px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--text);padding:22px;max-width:92vw;width:360px}dialog::backdrop{background:rgba(0,0,0,.6)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--gold);padding:10px 18px;border-radius:12px;box-shadow:var(--sh);z-index:30;max-width:90vw}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+@media(max-width:760px){#side{position:fixed;inset:0 auto 0 0;z-index:20;transform:translateX(-102%);transition:transform .22s;padding-top:calc(16px + env(safe-area-inset-top))}#side.open{transform:none}#scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:15}.mb{display:block}.hero{margin-top:3vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side" aria-label="Sidebar">
+  <div class="brand"><span data-orb="30"></span><span class="wm">SYNTRA</span></div>
+  <nav class="nav" aria-label="Main"><button data-nav="home">🏛 Home</button><button data-nav="chat">💬 Chat</button><button data-nav="dash">📊 Dashboard</button><button data-nav="prof">👤 Profile</button></nav>
+  <button id="new">+ New chat</button><div id="hist"></div><button class="ghost tgl"></button>
+</aside><div id="scrim"></div>
+
+<section class="view" id="home" aria-label="Home"><div class="vw">
+  <div class="bar" style="border:0"><button class="mb" aria-label="Open menu">☰</button></div>
+  <div class="landing"><div class="orbw" data-orb="190"></div><h1 class="word">SYNTRA</h1><p class="tag">Intelligence Beyond Limits.</p>
+  <div class="orn"><i></i></div>
+  <div class="cta"><button class="btn pri" data-nav="chat">Start chatting</button><button class="btn" data-google><b>G</b>&nbsp; Continue with Google</button></div><p class="gmsg" role="status"></p></div>
+  <div class="grid">
+    <div class="card"><h3>⚡ Innovation</h3><p>Agent tools, live previews and code that runs.</p></div>
+    <div class="card"><h3>🧠 Intelligence</h3><p>Plans multi-step work and searches the live web.</p></div>
+    <div class="card"><h3>🛡 Reliability</h3><p>Your keys stay on the server, never in the page.</p></div>
+    <div class="card"><h3>🚀 Progress</h3><p>A dashboard tracks chats, notes and tool runs.</p></div>
+  </div>
+</div></section>
+
+<section class="view" id="chat" hidden>
+  <div class="bar"><button class="mb" aria-label="Open menu">☰</button><span class="t" id="title">SYNTRA</span><button class="pill" id="fast" aria-pressed="false" title="Fast: one quick live web lookup per answer">⚡ Fast</button><button class="pill tgl"></button></div>
+  <div id="msgs"><div class="wrap" id="list"></div></div>
+  <div id="bar"><div id="box"><button id="att" aria-label="Attach a text or code file" title="Attach a text or code file">📎</button><input type="file" id="file" hidden accept=".txt,.md,.csv,.json,.js,.ts,.py,.lua,.luau,.html,.css,.java,.c,.cpp,.cs,.go,.rs,.php,.rb,.sql,.sh,.xml,.yml,.yaml,.log"><textarea id="in" rows="1" placeholder="Ask me anything…" aria-label="Message SYNTRA"></textarea><button id="send" aria-label="Send">↑</button></div><div class="note">SYNTRA can make mistakes. Check important info.</div></div>
+</section>
+
+<section class="view" id="dash" hidden aria-label="Dashboard"><div class="vw">
+  <div class="bar" style="border:0"><button class="mb" aria-label="Open menu">☰</button><h2>Dashboard</h2></div>
+  <p id="dgreet" class="muted" style="font-size:16px;margin:0 0 12px"></p>
+  <div class="grid" id="dcards"></div>
+  <div class="card" style="margin-top:14px"><h3 style="display:flex;justify-content:space-between;align-items:center">World Pulse · live headlines <button class="chip" id="prefresh" style="padding:4px 12px;font-size:13px">Refresh</button></h3><div id="pbody"></div><p class="muted" id="pstamp" style="margin-top:8px"></p></div>
+  <div class="grid w"><div class="card"><h3>Activity</h3><div class="bars" id="dbars" role="img" aria-label="Messages per recent chat"></div></div><div class="card"><h3>Quick actions</h3><div class="chips" id="dq" style="justify-content:flex-start"></div></div></div>
+  <div class="grid w"><div class="card"><h3>Recent chats</h3><div id="drec"></div></div><div class="card"><h3>Notes</h3><div id="dnotes"></div></div></div>
+</div></section>
+
+<section class="view" id="prof" hidden aria-label="Profile"><div class="vw">
+  <div class="bar" style="border:0"><button class="mb" aria-label="Open menu">☰</button><h2>Profile</h2></div>
+  <div class="card pc"><div class="avatar" id="pav" aria-hidden="true">S</div><div style="flex:1"><label for="pname" class="muted">Display name</label><input id="pname" maxlength="30" placeholder="Your name" autocomplete="name"><p class="muted" id="pmail"></p></div></div>
+  <div class="card"><h3>Appearance</h3><p style="margin-bottom:10px">Your theme is saved on this device.</p><button class="btn tgl"></button></div>
+  <div class="card"><h3>Account</h3><button class="btn" data-google><b>G</b>&nbsp; Continue with Google</button><p class="gmsg" role="status"></p></div>
+  <div class="card"><h3>Data</h3><p style="margin-bottom:10px">Chats, notes and stats are stored only in this browser.</p><button class="btn" id="wipe">Clear all my data</button></div>
+</div></section>
+</div>
+
+<dialog id="gate"><form id="gform" method="dialog"><h3 style="margin:0 0 6px">Access code</h3><p class="muted">Enter the code set by the server owner.</p><input id="gcode" type="password" autocomplete="current-password" required><div style="display:flex;gap:10px;margin-top:14px"><button class="btn pri" style="flex:1">Unlock</button><button class="btn" type="button" id="gno">Cancel</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+(function(){"use strict";
+/* ================= core helpers ================= */
+var $=function(i){return document.getElementById(i)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
+var Store={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+var toastT;function toast(t){var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){e.hidden=true},3500)}
+
+/* ================= theme ================= */
+var Theme={set:function(t,save){document.documentElement.dataset.theme=t;if(save)Store.set("sy_theme",t);$$(".tgl").forEach(function(b){b.textContent=t==="dark"?"☀ Light":"☾ Dark";b.setAttribute("aria-label","Switch to "+(t==="dark"?"light":"dark")+" theme")})},
+ toggle:function(){Theme.set(document.documentElement.dataset.theme==="dark"?"light":"dark",true)}};
+
+/* ================= logo ================= */
+var uid=0;function orb(n){var i=uid++;return '<svg class="orb" width="'+n+'" height="'+n+'" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g'+i+'" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#A5F3FC"/><stop offset=".42" stop-color="#2563EB"/><stop offset="1" stop-color="#080D1A"/></radialGradient><linearGradient id="l'+i+'"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><g class="ring"><ellipse cx="50" cy="50" rx="47" ry="15" fill="none" stroke="url(#l'+i+')" stroke-width="2.2" transform="rotate(-24 50 50)"/></g><circle cx="50" cy="50" r="25" fill="url(#g'+i+')"/><g class="ring r2"><ellipse cx="50" cy="50" rx="43" ry="13" fill="none" stroke="#E5C265" stroke-width="1.2" opacity=".75" transform="rotate(28 50 50)"/></g></svg>'}
+
+/* ================= markdown (safe: everything is escaped first) ================= */
+function inl(t){return esc(t).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\n]+)\*/g,"$1<i>$2</i>").replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')}
+function md(src){var o="";String(src).split("```").forEach(function(p,i){
+  if(i%2){var nl=p.indexOf("\n"),lg=nl<0?"":p.slice(0,nl).trim(),code=nl<0?p:p.slice(nl+1);o+='<div class="cb"><div class="lang"><span>'+esc(lg||"code")+'</span><button class="cp">Copy</button></div><pre><code>'+esc(code.replace(/\n$/,""))+"</code></pre></div>";return}
+  var list=null;p.split("\n").forEach(function(l){var m;
+   if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(list!=="ul"){o+=(list?"</"+list+">":"")+"<ul>";list="ul"}o+="<li>"+inl(m[1])+"</li>";return}
+   if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){o+=(list?"</"+list+">":"")+"<ol>";list="ol"}o+="<li>"+inl(m[1])+"</li>";return}
+   if(list){o+="</"+list+">";list=null}
+   if(m=l.match(/^#{1,4}\s+(.*)/)){o+="<h4>"+inl(m[1])+"</h4>";return}
+   if(m=l.match(/^>\s?(.*)/)){o+="<blockquote>"+inl(m[1])+"</blockquote>";return}
+   if(/^---+$/.test(l.trim())){o+="<hr>";return}
+   if(l.trim())o+="<p>"+inl(l)+"</p>"});
+  if(list)o+="</"+list+">"});return o}
+
+/* ================= API (talks to server.js, never holds a key) ================= */
+function hdr(){var c="";try{c=sessionStorage.getItem("sy_code")||""}catch(e){}return c?{"x-access-code":c}:{}}
+function gate(){return new Promise(function(ok){var d=$("gate");$("gcode").value="";d.showModal();$("gform").onsubmit=function(){try{sessionStorage.setItem("sy_code",$("gcode").value)}catch(e){}ok(true)};$("gno").onclick=function(){d.close();ok(false)};d.oncancel=function(){ok(false)}})}
+async function call(path,opt,again){opt.headers=Object.assign({},opt.headers,hdr());var r=await fetch(path,opt);
+  if(r.status===401&&!again){if(await gate())return call(path,opt,1);throw {code:"not_granted"}}return r}
+async function run(input,o){
+  var msgs=input.map(function(m){return{role:m.role,content:m.content}}),tools=[],by={},sources=[],seen={},text="";
+  (o.tools||[]).forEach(function(t){by[t.name]=t;tools.push({name:t.name,description:t.description,input_schema:t.inputSchema})});
+  if(o.webSearch)tools.push({type:"web_search_20250305",name:"web_search",max_uses:5});
+  function src(c){if(c&&c.url&&!seen[c.url]){seen[c.url]=1;sources.push({url:c.url,title:c.title||c.url})}}
+  for(var turn=0;turn<10;turn++){
+    var r=await call("/api/messages",{method:"POST",signal:o.signal,headers:{"content-type":"application/json"},body:JSON.stringify({messages:msgs,tools:tools,tier:o.tier,max_tokens:3000})});
+    if(r.status===429)throw {code:"rate_limited"};if(!r.ok){var ej={};try{ej=await r.json()}catch(e){}throw {code:"error",status:r.status,detail:ej.detail}}
+    var d=await r.json(),parts=d.content||[],uses=[];
+    if(text&&parts.some(function(p){return p.type==="text"}))text+="\n\n";
+    parts.forEach(function(p){if(p.type==="text"){text+=p.text;(p.citations||[]).forEach(src)}
+      if(p.type==="web_search_tool_result"&&Array.isArray(p.content))p.content.forEach(src);if(p.type==="tool_use")uses.push(p)});
+    if(o.onText)o.onText(text);
+    if(d.stop_reason==="pause_turn"){msgs.push({role:"assistant",content:parts});continue}
+    if(d.stop_reason!=="tool_use"||!uses.length)break;
+    msgs.push({role:"assistant",content:parts});var res=[];
+    for(var i=0;i<uses.length;i++){var u=uses[i],out,bad=false;try{out=by[u.name]?await by[u.name].execute(u.input||{}):"Unknown tool"}catch(e){out="Error: "+(e&&e.message||e);bad=true}
+      res.push({type:"tool_result",tool_use_id:u.id,content:String(out).slice(0,12000),is_error:bad})}
+    msgs.push({role:"user",content:res});
+  }
+  return {text:text.trim(),sources:sources};
+}
+function errMsg(e){return e&&e.code==="rate_limited"?"Too many requests. Please wait a minute.":e&&e.code==="not_granted"?"Access code needed.":e&&e.code==="error"?"Server error ("+e.status+")"+(e.detail?": "+e.detail:""):"Can't reach the server."}
+
+/* ================= tools ================= */
+var notes=Store.get("sy_notes",[]),stats=Store.get("sy_stats",{tools:0}),made=[],prev=[];
+function T(name,desc,props,fn,req){var p={};Object.keys(props).forEach(function(k){p[k]=typeof props[k]==="string"?{type:props[k]}:props[k]});return{name:name,description:desc,inputSchema:{type:"object",properties:p,required:req||Object.keys(props)},execute:fn}}
+function runJS(code){return new Promise(function(ok){
+  var src="var out=[];var console={log:function(){out.push([].slice.call(arguments).map(function(x){return typeof x==='object'?JSON.stringify(x):String(x)}).join(' '))}};onmessage=async function(e){try{var AF=(async function(){}).constructor;var v=await new AF('console',e.data)(console);if(v!==undefined)out.push('=> '+(typeof v==='object'?JSON.stringify(v):String(v)))}catch(err){out.push('Error: '+err.message)}postMessage(out.join('\\n'))}";
+  var w,t;try{w=new Worker(URL.createObjectURL(new Blob([src])))}catch(e){return ok("Sandbox unavailable")}
+  function end(m){clearTimeout(t);w.terminate();ok(m)}t=setTimeout(function(){end("Timed out after 5 seconds")},5000);
+  w.onmessage=function(e){end(String(e.data).slice(0,3000)||"(no output)")};w.onerror=function(e){end("Error: "+e.message)};w.postMessage(code)})}
+function mkTools(log){return [
+ T("update_plan","Show the user your plan as steps with status. Call at the start of multi-step work and again as steps finish.",{steps:{type:"array",items:{type:"object",properties:{step:{type:"string"},status:{type:"string",enum:["todo","doing","done"]}},required:["step","status"]}}},function(i){var m={todo:"○",doing:"◐",done:"●"};log("Plan: "+(i.steps||[]).map(function(s){return (m[s.status]||"○")+" "+s.step}).join("  "));return "Plan updated"}),
+ T("calculator","Evaluate a math expression such as (12*3)/4. Supports + - * / % ** and parentheses.",{expression:"string"},function(i){var x=String(i.expression||"");log("Calculating "+x);if(!/^[0-9+\-*\/().%\s]*$/.test(x))throw new Error("Unsupported characters");return String(Function('"use strict";return ('+x+')')())}),
+ T("time","Current date and time. Give an IANA time zone (Asia/Tokyo, Europe/London) for another place, or omit for the user's own.",{timezone:"string"},function(i){log("Checking the time");try{return new Date().toLocaleString("en-GB",{timeZone:i.timezone||undefined,dateStyle:"full",timeStyle:"long"})}catch(e){return "Unknown time zone. Use an IANA name like Asia/Kolkata."}},[]),
+ T("run_javascript","Run JavaScript (async allowed; use console.log and return) in an isolated sandbox with no network or page access.",{code:"string"},function(i){log("Running code");return runJS(String(i.code||""))}),
+ T("fetch_url","Fetch a public web page or API (HTML, JSON, text, RSS) from anywhere on the internet through the server. Returns readable text.",{url:"string"},async function(i){log("Fetching "+i.url);var r=await call("/api/fetch?url="+encodeURIComponent(String(i.url||"")),{}),j=await r.json();if(!r.ok)throw new Error(j.error||"fetch failed");return "Status "+j.status+" ("+j.contentType+")\n"+j.text}),
+ T("save_note","Save a short note for the user.",{text:"string"},function(i){log("Saving note");notes.push({t:String(i.text||"").slice(0,500)});Store.set("sy_notes",notes);return "Saved. Total notes: "+notes.length}),
+ T("read_notes","Read all of the user's saved notes.",{},function(){log("Reading notes");return notes.length?JSON.stringify(notes):"No notes yet."}),
+ T("create_file","Create a file for the user to download. Extension must be txt, md, csv, json or html (other names get .txt).",{filename:"string",content:"string"},function(i){var n=String(i.filename||"file.txt").replace(/[^\w.\-]/g,"_").slice(0,80);if(!/\.(txt|md|csv|json|html)$/i.test(n))n+=".txt";log("Creating file "+n);made.push({name:n,content:String(i.content||"")});return "File ready for the user to download: "+n}),
+ T("preview_html","Render a complete live HTML page (CSS and JS inline) inside the chat so the user can try it.",{html:"string"},function(i){log("Rendering preview");prev.push(String(i.html||""));return "Preview shown to the user"})]}
+function extras(out){
+  prev.splice(0).forEach(function(h){var f=document.createElement("iframe");f.className="pv";f.setAttribute("sandbox","allow-scripts");f.title="Live preview";f.srcdoc=h;out.appendChild(f)});
+  made.splice(0).forEach(function(f){var b=document.createElement("button");b.className="chip";b.style.margin="6px 6px 0 0";b.textContent="⬇ Download "+f.name;
+    b.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content]));a.download=f.name;document.body.appendChild(a);a.click();a.remove()};out.appendChild(b)})}
+function sources(out,s){if(!s||!s.length)return;var d=document.createElement("div");d.className="src";d.append("Sources: ");s.slice(0,6).forEach(function(x){if(/^https?:\/\//.test(x.url)){var a=document.createElement("a");a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(x.title||x.url).slice(0,36);d.appendChild(a)}});out.appendChild(d)}
+function SYS(){return "["+"You are SYNTRA, a capable, honest and friendly AI agent and expert software engineer in every language and system (Python, JavaScript/TypeScript, Luau/Lua and Roblox, C/C++/C#, Java, Kotlin, Swift, Go, Rust, PHP, SQL, Bash, HTML/CSS, React, Node, Unity, Docker, Git and more). For code: clarify the goal, write complete working code with comments and error handling, explain how to run it, and debug by finding the root cause. Only JavaScript and HTML can run here; for other languages say it was not executed. For multi-step tasks call update_plan first. Today is "+new Date().toString()+". You have live worldwide knowledge: for anything recent or uncertain (news, weather, prices, sports, laws, who holds an office, versions, events anywhere) use web_search BEFORE answering, search in the language and region concerned, name your sources, and never rely on memory for current facts. Use fetch_url to read a public page or API directly, time for any time zone, run_javascript to compute or test, create_file and preview_html for deliverables, and notes for memory.]"}
+
+/* ================= chat state & UI ================= */
+var chats=Store.get("sy_chats",[]),cur=null,busy=false,att=null,ctl=null,list=$("list"),msgs=$("msgs"),inp=$("in"),send=$("send");
+var SUG=["What's happening in the world today?","Build a Roblox Luau car driving system","Make a to-do app in HTML and preview it","Write a Python web scraper with error handling"];
+function persist(){Store.set("sy_chats",chats.filter(function(c){return c.msgs.length}).slice(0,30).map(function(c){return{id:c.id,title:c.title,msgs:c.msgs.slice(-40)}}));Store.set("sy_stats",stats)}
+function newChat(){if(chats[0]&&!chats[0].msgs.length){cur=chats[0]}else{cur={id:Date.now(),title:"New chat",msgs:[]};chats.unshift(cur)}renderHist()}
+function near(){return msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<140}function keep(){msgs.scrollTop=msgs.scrollHeight}
+function bubble(role,text){var m=document.createElement("div");m.className="m "+(role==="user"?"u":"a");if(role!=="user"){var a=document.createElement("div");a.className="av";a.innerHTML=orb(24);m.appendChild(a)}
+  var b=document.createElement("div");b.className="b";if(role==="user")b.textContent=text;else b.innerHTML=md(text);m.appendChild(b);list.appendChild(m);return b}
+function renderChat(){list.textContent="";$("title").textContent=cur.title==="New chat"?"SYNTRA":cur.title;
+  if(!cur.msgs.length){var d=document.createElement("div");d.className="hero";d.innerHTML=orb(76)+"<h1>Welcome to SYNTRA</h1><p>Intelligence Beyond Limits.</p><div class='orn'><i></i></div>";var c=document.createElement("div");c.className="chips";
+    SUG.forEach(function(s){var b=document.createElement("button");b.className="chip";b.textContent=s;b.onclick=function(){ask(s)};c.appendChild(b)});d.appendChild(c);list.appendChild(d)}
+  else cur.msgs.forEach(function(m){bubble(m.role,m.shown||m.content)});keep()}
+function renderHist(){var h=$("hist");h.textContent="";chats.filter(function(c){return c.msgs.length}).forEach(function(c){
+  var r=document.createElement("div");r.className="hrow"+(c===cur?" on":"");var b=document.createElement("button");b.className="h";b.textContent=c.title;b.onclick=function(){if(busy)return;cur=c;show("chat")};
+  var x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","Delete chat");x.onclick=function(){if(busy)return;chats.splice(chats.indexOf(c),1);if(cur===c)newChat();persist();renderHist();if(!$("chat").hidden)renderChat()};r.appendChild(b);r.appendChild(x);h.appendChild(r)})}
+function setBusy(v){busy=v;send.textContent=v?"■":"↑";send.setAttribute("aria-label",v?"Stop":"Send")}
+function fit(){inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight,160)+"px"}
+async function ask(text){
+  text=(text||"").trim();if(busy||(!text&&!att))return;if(!cur)newChat();
+  var full=text,shown=text;if(att){full+="\n\n[Attached file: "+att.name+"]\n"+att.text;shown+="\n📎 "+att.name;att=null;$("att").classList.remove("on")}
+  if(!cur.msgs.length)cur.title=(text||"File").slice(0,40);
+  cur.msgs.push({role:"user",content:full,shown:shown});show("chat");inp.value="";fit();renderHist();
+  var out=bubble("assistant","");out.innerHTML='<span class="dots">Thinking…</span>';keep();
+  setBusy(true);made.length=0;prev.length=0;var steps=[],reply="",c=ctl=new AbortController(),fast=$("fast").getAttribute("aria-pressed")==="true";
+  function paint(){var n=near();out.innerHTML=steps.map(function(s){return '<span class="step">⚙ '+esc(s)+"</span>"}).join("")+md(reply);if(n)keep()}
+  try{
+    var input=cur.msgs.map(function(m,i){return{role:m.role,content:i===0?SYS()+"\n\n"+m.content:m.content}});
+    var r=await run(input,{tools:fast?null:mkTools(function(s){steps.push(s);stats.tools++;paint()}),webSearch:true,tier:fast?"quick":"default",signal:c.signal,onText:function(t){reply=t;paint()}});
+    reply=r.text||reply;paint();sources(out,r.sources);extras(out);
+  }catch(e){
+    if(e&&e.name==="AbortError"){reply+=(reply?"\n\n":"")+"*(stopped)*";paint()}
+    else if(!reply){cur.msgs.pop();inp.value=text;setBusy(false);renderChat();renderHist();toast(errMsg(e));return}
+    else{reply+="\n\n⚠ "+errMsg(e);paint()}
+  }
+  cur.msgs.push({role:"assistant",content:reply||"(no answer)"});persist();setBusy(false);renderHist();if(!$("chat").hidden)inp.focus();
+}
+
+/* ================= views ================= */
+var pulseAt=0,pulseBusy=false;
+function show(v){["home","chat","dash","prof"].forEach(function(id){$(id).hidden=id!==v});
+  $$("[data-nav]").forEach(function(b){if(!b.closest("#side"))return;b.classList.toggle("on",b.dataset.nav===v);if(b.dataset.nav===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(v==="chat"){if(!cur)newChat();renderChat();renderHist()}if(v==="dash"){dash();pulse(false)}if(v==="prof")prof();side(false);var e=$(v);if(e.scrollTo&&v!=="chat")e.scrollTo(0,0)}
+function side(o){$("side").classList.toggle("open",o);$("scrim").classList.toggle("on",o)}
+function name(){return Store.get("sy_name","")}
+function prof(){$("pname").value=name();av()}function av(){var n=name();$("pav").textContent=(n.trim().charAt(0)||"S").toUpperCase();$("pmail").textContent=n?"Guest profile · "+n:"Guest account · not signed in"}
+function dash(){
+  var real=chats.filter(function(c){return c.msgs.length}),tot=real.reduce(function(a,c){return a+c.msgs.length},0),n=name();
+  $("dgreet").textContent=n?"Welcome back, "+n:"Welcome to your dashboard";
+  $("dcards").innerHTML=[["Chats",real.length],["Messages",tot],["Notes",notes.length],["Tool runs",stats.tools]].map(function(d){return '<div class="card"><p>'+d[0]+'</p><div class="stat">'+d[1]+"</div></div>"}).join("");
+  var last=real.slice(0,7).reverse(),mx=Math.max.apply(null,last.map(function(c){return c.msgs.length}).concat([1]));
+  $("dbars").innerHTML=last.length?last.map(function(c){return '<i style="height:'+Math.max(6,Math.round(c.msgs.length/mx*100))+'%"></i>'}).join(""):'<p class="muted">No activity yet.</p>';
+  var q=$("dq");q.textContent="";SUG.forEach(function(s){var b=document.createElement("button");b.className="chip";b.textContent=s;b.onclick=function(){if(cur&&cur.msgs.length)newChat();ask(s)};q.appendChild(b)});
+  var rc=$("drec");rc.textContent="";if(!real.length)rc.innerHTML='<p class="muted">No chats yet.</p>';real.slice(0,6).forEach(function(c){var b=document.createElement("button");b.className="li";b.textContent=c.title;b.onclick=function(){cur=c;show("chat")};rc.appendChild(b)});
+  var dn=$("dnotes");dn.textContent="";if(!notes.length)dn.innerHTML='<p class="muted">No notes yet. Ask SYNTRA to save one.</p>';notes.slice(-5).reverse().forEach(function(x){var p=document.createElement("p");p.style.margin="0 0 6px";p.textContent="• "+x.t;dn.appendChild(p)})}
+async function pulse(force){
+  if(pulseBusy||(!force&&Date.now()-pulseAt<900000))return;pulseBusy=true;var b=$("pbody");b.innerHTML='<p class="muted">Fetching live headlines…</p>';
+  try{var r=await run([{role:"user",content:"Search the web for today's top world headlines across politics, economy, technology, science and sports, covering at least five regions. Reply with exactly 8 short lines, each starting with '- ', formatted as: headline [region]. No intro and no other text."}],{webSearch:true,tier:"quick"});
+    var ls=r.text.split("\n").filter(function(l){return /^\s*[-•*]/.test(l)}).slice(0,8);b.textContent="";
+    if(!ls.length)b.textContent=(r.text||"No headlines found.").slice(0,500);
+    ls.forEach(function(l){var p=document.createElement("p");p.style.margin="0 0 8px";p.textContent="• "+l.replace(/^\s*[-•*]\s*/,"").replace(/\*\*/g,"");b.appendChild(p)});
+    sources(b,r.sources);pulseAt=Date.now();$("pstamp").textContent="Updated "+new Date().toLocaleTimeString()+" · refreshes automatically";
+  }catch(e){b.textContent="Couldn't load headlines. "+errMsg(e)}pulseBusy=false}
+
+/* ================= wiring ================= */
+$$("[data-orb]").forEach(function(e){e.innerHTML=orb(+e.dataset.orb)});
+$$("[data-nav]").forEach(function(b){b.onclick=function(){show(b.dataset.nav)}});
+$$(".mb").forEach(function(b){b.onclick=function(){side(true)}});$("scrim").onclick=function(){side(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")side(false)});
+$$(".tgl").forEach(function(b){b.onclick=Theme.toggle});Theme.set(document.documentElement.dataset.theme,false);
+$("new").onclick=function(){if(busy)return;newChat();show("chat");inp.focus()};
+$("fast").onclick=function(){this.setAttribute("aria-pressed",this.getAttribute("aria-pressed")==="true"?"false":"true")};
+$$("[data-google]").forEach(function(b){b.onclick=function(){$$(".gmsg").forEach(function(g){g.textContent="Google sign-in isn't connected yet. It needs your own Google OAuth Client ID and a server to verify sign-ins. No keys are stored in this page."})}});
+$("pname").oninput=function(){Store.set("sy_name",this.value.slice(0,30));av()};
+$("prefresh").onclick=function(){pulse(true)};setInterval(function(){if(!$("dash").hidden)pulse(false)},60000);
+$("wipe").onclick=function(){if(!confirm("Delete all chats, notes and stats from this browser?"))return;["sy_chats","sy_notes","sy_stats","sy_name"].forEach(Store.del);chats=[];notes=[];stats={tools:0};cur=null;newChat();prof();toast("Data cleared")};
+send.onclick=function(){if(busy&&ctl)ctl.abort();else ask(inp.value)};
+inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&matchMedia("(hover:hover)").matches){e.preventDefault();ask(inp.value)}});
+inp.addEventListener("input",fit);
+$("att").onclick=function(){$("file").click()};
+$("file").onchange=function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>200000){toast("File too big (max 200 KB)");return}
+  var r=new FileReader();r.onload=function(){att={name:f.name,text:String(r.result).slice(0,20000)};$("att").classList.add("on");toast("Attached "+f.name)};r.onerror=function(){toast("Couldn't read that file")};r.readAsText(f)};
+list.addEventListener("click",function(e){var t=e.target;if(t.className==="cp"){var c=t.closest(".cb").querySelector("code").textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=c;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove()});t.textContent="Copied";setTimeout(function(){t.textContent="Copy"},1200)}});
+if(!chats.length)newChat();else cur=null;
+show("home");
+})();
+</script>
+</body>
+</html>
